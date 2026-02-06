@@ -1,0 +1,43 @@
+# Core data processing
+pandas>=2.0.0
+numpy>=1.24.0
+openpyxl>=3.1.0  # For Excel files
+polars>=0.19.0  # For performance
+
+# LLM and embeddings
+llama-cpp-python>=0.2.0  # Will auto-detect Metal GPU on Apple Silicon (M4)
+huggingface-hub>=0.19.0
+sentence-transformers>=2.2.0
+openai>=1.0.0  # Optional: for OpenAI API if needed
+
+# For explicit Metal GPU support on Apple Silicon, use:
+# CMAKE_ARGS="-DLLAMA_METAL=on" pip install llama-cpp-python --force-reinstall
+
+# Database
+duckdb>=0.9.0
+sqlalchemy>=2.0.0
+
+# Data quality and profiling
+great-expectations>=0.18.0
+
+# Entity resolution and matching
+fuzzywuzzy>=0.18.0
+python-Levenshtein>=0.21.0
+recordlinkage>=0.15.0
+
+# Visualization and provenance
+networkx>=3.0
+matplotlib>=3.7.0
+plotly>=5.17.0
+graphviz>=0.20.0
+
+# Data fetching
+requests>=2.31.0
+
+# Utilities
+python-dotenv>=1.0.0
+pyyaml>=6.0.0
+tqdm>=4.66.0
+colorama>=0.4.6
+chardet>=5.0.0
+

@@ -1,0 +1,60 @@
+# Configuration for Data Discovery and Integration Engine
+
+# Data sources
+data_sources:
+  input_directory: "./data/raw"
+  output_directory: "./data/processed"
+  warehouse_directory: "./data/warehouse"
+  
+# LLM Configuration (Optimized for Apple M4 GPU)
+llm:
+  model_repo: "BasedAGI/BlackSheep-Llama3.2-3B-i1-GGUF"
+  model_file: "blacksheep-llama3.2-3b-i1-IQ2_S.gguf"
+  context_window: 4096  # Larger context for M4 GPU
+  temperature: 0.7
+  max_tokens: 512
+  # GPU settings are configured in LLM_import.py
+  # M4 chip: All layers offloaded to GPU via Metal
+
+# Embeddings
+embeddings:
+  model: "sentence-transformers/all-MiniLM-L6-v2"
+  similarity_threshold: 0.75
+
+# Data Profiling
+profiling:
+  sample_size: 1000  # Number of rows to sample for profiling
+  max_unique_values: 50  # Max unique values to display
+
+# Schema Matching
+schema_matching:
+  join_confidence_threshold: 0.8
+  max_join_suggestions: 5
+
+# Entity Resolution
+entity_resolution:
+  similarity_threshold: 0.85
+  blocking_strategy: "sorted_neighborhood"
+  max_rows: 50000  # Skip entity resolution for datasets larger than this (memory protection)
+  
+# Data Cleaning
+cleaning:
+  remove_duplicates: true
+  handle_missing_values: true
+  standardize_dates: true
+  standardize_locations: true
+  outlier_detection: true
+  outlier_method: "iqr"  # iqr, zscore, isolation_forest
+
+# SQL Warehouse
+warehouse:
+  database: "duckdb"
+  db_file: "./data/warehouse/data_warehouse.duckdb"
+  schema_name: "integrated"
+
+# Provenance
+provenance:
+  track_all_transformations: true
+  export_format: "json"  # json, graphml
+  visualization: true
+
